@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Maha 🎂</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ff758c,#ffb199);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+}
+
+.card{
+  background:white;
+  padding:30px;
+  border-radius:25px;
+  text-align:center;
+  width:360px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.25);
+  z-index:2;
+}
+
+h1{color:#ff4d6d;margin-bottom:10px;}
+p{color:#555;font-size:16px;}
+
+button{
+  width:100%;
+  padding:12px;
+  margin-top:12px;
+  border-radius:12px;
+  border:none;
+  background:#ff4d6d;
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{transform:scale(1.05);background:#e63b5b;}
+
+.hidden{display:none;}
+#countdown{font-weight:bold;margin:10px 0;color:#ff4d6d;}
+#loveMsg{font-size:18px;margin-top:15px;color:#ff4d6d;}
+
+.heart{
+  position:absolute;
+  color:rgba(255,77,109,0.4);
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- floating hearts -->
+<script>
+for(let i=0;i<20;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(4+Math.random()*4)+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+<div class="card">
+
+<h1>🎂 Happy Birthday Maha</h1>
+<p>You are the most beautiful part of my life 💕</p>
+
+<div id="countdown"></div>
+
+<button onclick="showQuestion()">Open My Surprise 🎁</button>
+
+<div id="question" class="hidden">
+  <p style="margin-top:15px;">Will you stay with me forever? ❤️</p>
+  <button onclick="yesLove()">YES 😍</button>
+  <button onclick="noLove()">NO 😢</button>
+  <div id="loveMsg"></div>
+</div>
+
+</div>
+
+<script>
+// 🎂 SET MAHA'S BIRTHDAY DATE HERE (year, month-1, day)
+const birthday = new Date(2026, 1, 10, 0, 0, 0); // Feb 10 example
+
+function updateCountdown(){
+  const now = new Date();
+  const diff = birthday - now;
+
+  if(diff <= 0){
+    document.getElementById("countdown").innerHTML = "🎉 It's Maha's Birthday today!";
+    return;
+  }
+
+  const d = Math.floor(diff/(1000*60*60*24));
+  const h = Math.floor((diff/(1000*60*60))%24);
+  const m = Math.floor((diff/1000/60)%60);
+  const s = Math.floor((diff/1000)%60);
+
+  document.getElementById("countdown").innerHTML =
+    `⏳ ${d}d ${h}h ${m}m ${s}s until your birthday`;
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+function showQuestion(){
+  document.getElementById("question").classList.remove("hidden");
+}
+
+function yesLove(){
+  document.getElementById("loveMsg").innerHTML =
+    "Yaaay 😍 I promise to love you forever Maha ❤️";
+}
+
+function noLove(){
+  document.getElementById("loveMsg").innerHTML =
+    "No option 😌 you are mine forever ❤️";
+}
+</script>
+
+</body>
+</html>
